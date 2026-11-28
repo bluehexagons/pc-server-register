@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": ".test-build",
+    "rootDir": "."
+  },
+  "include": ["web/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["node_modules", ".test-build", "dist"]
+}

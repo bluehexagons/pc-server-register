@@ -1,0 +1,32 @@
+{
+  "name": "pc-server-register",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PC and server hardware inventory, purchasing, and value planning",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "check": "python3 scripts/check-project.py && npm run test && npm run typecheck && npm run lint && npm run format:check",
+    "test": "./scripts/test.sh",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings web tests",
+    "format": "oxfmt --write index.html package.json 'web/**/*.ts' 'web/**/*.css' 'tests/**/*.ts'",
+    "format:check": "oxfmt --check index.html package.json 'web/**/*.ts' 'web/**/*.css' 'tests/**/*.ts'",
+    "build": "./scripts/build-site.sh",
+    "build:local": "./scripts/build-site.sh --local-data",
+    "agent:context": "python3 scripts/agent_context.py",
+    "data:apply": "python3 scripts/agent_data.py",
+    "data:init": "python3 scripts/local-data.py init",
+    "data:export": "python3 scripts/local-data.py export",
+    "data:restore": "python3 scripts/local-data.py restore"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "oxfmt": "^0.75.0",
+    "oxlint": "^1.90.0",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

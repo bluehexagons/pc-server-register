@@ -1,0 +1,1 @@
+record_id,current_node,guest_id,guest_type,service_role,criticality,vcpu_allocated,ram_allocated_gb,peak_ram_gb,disk_allocated_gb,disk_used_gb,storage_backend,passthrough_or_local_dependency,rpo_minutes,rto_minutes,replication_target,pbs_or_backup_target,last_successful_restore,failover_node,notes

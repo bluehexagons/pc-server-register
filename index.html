@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Track PC and server hardware, compare options, manage inventory, and plan purchases."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0b121b" />
+    <title>PC &amp; Server Register</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="web/styles.css" />
+    <link rel="stylesheet" href="web/components/value-guide.css" />
+    <link rel="stylesheet" href="web/components/agent-dashboard.css" />
+    <script type="module" src="web/app.js"></script>
+  </head>
+  <body>
+    <header class="app-header" id="app-header">
+      <a class="skip-link" href="#content">Skip to content</a>
+      <button
+        class="icon-button nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Open document navigation"
+        aria-controls="sidebar"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="#/README.md" aria-label="PC &amp; Server Register home">
+        <span class="brand-mark" aria-hidden="true">PC</span>
+        <span>
+          <strong>PC &amp; Server Register</strong>
+          <small>Inventory · value · next steps</small>
+        </span>
+      </a>
+      <label class="source-search">
+        <span class="visually-hidden">Search pages and registers</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
+        </svg>
+        <input
+          id="source-search"
+          type="search"
+          placeholder="Search pages and registers…"
+          autocomplete="off"
+        />
+      </label>
+      <div class="header-actions">
+        <button class="text-button" id="reload-button" type="button" aria-label="Reload source">
+          <span class="reload-label">Reload source</span
+          ><span class="reload-icon" aria-hidden="true">↻</span>
+        </button>
+        <a class="text-button" id="raw-link" href="README.md" target="_blank" rel="noopener"
+          >Open source file</a
+        >
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <div class="nav-scrim" id="nav-scrim"></div>
+      <aside class="sidebar" id="sidebar" aria-label="Planner navigation" tabindex="-1">
+        <nav aria-label="Documents and registers">
+          <p class="nav-label">Start here</p>
+          <div class="quick-nav" id="quick-nav"></div>
+          <p class="nav-label nav-label-sources">All documents and data</p>
+          <p
+            id="source-search-status"
+            class="nav-search-status"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            hidden
+          ></p>
+          <div id="source-nav">
+            <p class="nav-loading">Reading README map…</p>
+          </div>
+        </nav>
+        <footer>
+          <span class="status-dot" aria-hidden="true"></span>
+          Review the plan here. Ask the planner agent in chat to maintain the records.
+        </footer>
+      </aside>
+
+      <main id="content" tabindex="-1">
+        <div class="loading-state">
+          <span class="spinner" aria-hidden="true"></span>
+          Loading PC &amp; Server Register…
+        </div>
+      </main>
+
+      <aside class="outline" id="outline" aria-label="On this page"></aside>
+    </div>
+
+    <aside
+      class="record-inspector"
+      id="record-inspector"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="inspector-title"
+      tabindex="-1"
+      inert
+    >
+      <div class="inspector-header">
+        <div>
+          <span class="eyebrow">CSV record</span>
+          <h2 id="inspector-title">Record details</h2>
+        </div>
+        <button
+          class="icon-button inspector-close"
+          id="inspector-close"
+          type="button"
+          aria-label="Close record details"
+        >
+          ×
+        </button>
+      </div>
+      <dl id="inspector-fields"></dl>
+    </aside>
+    <div class="inspector-scrim" id="inspector-scrim"></div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

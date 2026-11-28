@@ -1,0 +1,15 @@
+/dist/
+/.site-build.*/
+/node_modules/
+/.test-build/
+/.test-build.*/
+__pycache__/
+# Keep user-owned registers and local databases out of Git.
+/local/*
+!/local/README.md
+# Local data archives and temporary restore staging are private too.
+/backups/
+/.local-init-*/
+/.local-restore-*/
+pc-server-register-site-data-*.json
+pc-hardware-plan-site-data-*.json
